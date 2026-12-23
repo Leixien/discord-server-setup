@@ -344,6 +344,10 @@ button.channel:not([aria-pressed='true']):hover {
   grid-template-columns: minmax(13rem, 2fr) minmax(0, 3fr);
 }
 
+.hero-picture .embed {
+  max-width: 40rem;
+}
+
 .hero-picture .message + .message {
   margin-top: 1.6rem;
 }
