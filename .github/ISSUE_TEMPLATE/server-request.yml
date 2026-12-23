@@ -1,0 +1,45 @@
+name: Server request / Richiesta server
+description: Ask for a new Discord server or changes to one you have.
+title: "Discord server request: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This page is public. Don't write invite links, passwords or personal data.
+        Questa pagina è pubblica. Non scrivere link di invito, password o dati personali.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Who is it for? / Per chi è?
+      options:
+        - Gaming clan / Clan di gioco
+        - Streamer community / Community di uno streamer
+        - Group of friends / Gruppo di amici
+        - Something else / Altro
+    validations:
+      required: true
+  - type: dropdown
+    id: state
+    attributes:
+      label: New or existing? / Nuovo o già esistente?
+      options:
+        - New / Nuovo
+        - Existing / Già esistente
+    validations:
+      required: true
+  - type: checkboxes
+    id: extras
+    attributes:
+      label: What should it do? / Cosa deve fare?
+      options:
+        - label: Moderation bot / Bot di moderazione
+        - label: Voice rooms on demand / Stanze vocali su richiesta
+        - label: Twitch alerts / Avvisi delle live Twitch
+        - label: Member counters / Contatori dei membri
+  - type: textarea
+    id: details
+    attributes:
+      label: About your server / Il tuo server
+      description: How many people, what bothers you today, or the text copied from the site. / Quante persone, cosa non va oggi, o il testo copiato dal sito.
+    validations:
+      required: true

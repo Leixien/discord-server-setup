@@ -1,0 +1,354 @@
+{
+  "id": "streamer",
+  "label": {
+    "en": "Streamer community",
+    "it": "Community di uno streamer"
+  },
+  "server": "Mira Plays",
+  "roles": [
+    {
+      "id": "mod",
+      "name": {
+        "en": "Moderator",
+        "it": "Moderatore"
+      },
+      "color": "#e8b53a",
+      "sees": "staff",
+      "can": {
+        "en": "Runs the whole server.",
+        "it": "Gestisce tutto il server."
+      }
+    },
+    {
+      "id": "helper",
+      "name": {
+        "en": "Helper",
+        "it": "Aiutante"
+      },
+      "color": "#5fae7c",
+      "sees": "members",
+      "can": {
+        "en": "Can warn and time out.",
+        "it": "Può ammonire e silenziare."
+      },
+      "feature": "moderation"
+    },
+    {
+      "id": "member",
+      "name": {
+        "en": "Regular",
+        "it": "Abituale"
+      },
+      "color": "#5a93c9",
+      "sees": "members",
+      "can": {
+        "en": "Sees the regulars' channels.",
+        "it": "Vede i canali degli abituali."
+      }
+    },
+    {
+      "id": "alerts",
+      "name": {
+        "en": "Live Alerts",
+        "it": "Avvisi live"
+      },
+      "color": "#8fb8ae",
+      "sees": "everyone",
+      "can": {
+        "en": "Gets a ping when a stream starts. Anyone can take it with a button.",
+        "it": "Riceve un avviso quando parte una diretta. Lo prende chi vuole, con un pulsante."
+      },
+      "feature": "twitch"
+    }
+  ],
+  "categories": [
+    {
+      "emoji": "📊",
+      "name": {
+        "en": "Server Stats",
+        "it": "Server Stats"
+      },
+      "seenBy": "everyone",
+      "feature": "counters",
+      "channels": [
+        {
+          "kind": "counter",
+          "emoji": "👥",
+          "name": {
+            "en": "Members: 640",
+            "it": "Membri: 640"
+          },
+          "purpose": {
+            "en": "How many people are in the server.",
+            "it": "Quante persone ci sono nel server."
+          }
+        },
+        {
+          "kind": "counter",
+          "emoji": "🟢",
+          "name": {
+            "en": "Online: 112",
+            "it": "Online: 112"
+          },
+          "purpose": {
+            "en": "How many are online right now.",
+            "it": "Quante sono online adesso."
+          }
+        },
+        {
+          "kind": "counter",
+          "emoji": "🔊",
+          "name": {
+            "en": "In Voice: 9",
+            "it": "In vocale: 9"
+          },
+          "purpose": {
+            "en": "How many are talking in a voice channel.",
+            "it": "Quante stanno parlando in vocale."
+          }
+        }
+      ]
+    },
+    {
+      "emoji": "🚪",
+      "name": {
+        "en": "Welcome",
+        "it": "Benvenuto"
+      },
+      "seenBy": "everyone",
+      "channels": [
+        {
+          "kind": "readonly",
+          "emoji": "📖",
+          "name": {
+            "en": "rules",
+            "it": "regole"
+          },
+          "purpose": {
+            "en": "The rules, short enough that people read them.",
+            "it": "Le regole, abbastanza corte da essere lette."
+          }
+        },
+        {
+          "kind": "readonly",
+          "emoji": "👋",
+          "name": {
+            "en": "welcome",
+            "it": "benvenuti"
+          },
+          "purpose": {
+            "en": "New arrivals are greeted here.",
+            "it": "Qui viene salutato chi arriva."
+          }
+        }
+      ]
+    },
+    {
+      "emoji": "📣",
+      "name": {
+        "en": "Stream",
+        "it": "Dirette"
+      },
+      "seenBy": "everyone",
+      "channels": [
+        {
+          "kind": "readonly",
+          "emoji": "🔴",
+          "name": {
+            "en": "live-now",
+            "it": "in-diretta"
+          },
+          "purpose": {
+            "en": "One message per stream, posted by the bot.",
+            "it": "Un messaggio per ogni diretta, scritto dal bot."
+          },
+          "feature": "twitch"
+        },
+        {
+          "kind": "readonly",
+          "emoji": "🗓️",
+          "name": {
+            "en": "schedule",
+            "it": "programma"
+          },
+          "purpose": {
+            "en": "When the next streams are.",
+            "it": "Quando sono le prossime dirette."
+          }
+        },
+        {
+          "kind": "text",
+          "emoji": "🎬",
+          "name": {
+            "en": "clips",
+            "it": "clip"
+          },
+          "purpose": {
+            "en": "Viewers post the best moments.",
+            "it": "Chi guarda pubblica i momenti migliori."
+          }
+        }
+      ]
+    },
+    {
+      "emoji": "💬",
+      "name": {
+        "en": "Community",
+        "it": "Community"
+      },
+      "seenBy": "everyone",
+      "channels": [
+        {
+          "kind": "text",
+          "emoji": "💬",
+          "name": {
+            "en": "general-chat",
+            "it": "chat-generale"
+          },
+          "purpose": {
+            "en": "The main chat, on stream days and off.",
+            "it": "La chat principale, con o senza diretta."
+          }
+        },
+        {
+          "kind": "text",
+          "emoji": "💡",
+          "name": {
+            "en": "suggestions",
+            "it": "suggerimenti"
+          },
+          "purpose": {
+            "en": "Ideas for games and streams.",
+            "it": "Idee per giochi e dirette."
+          }
+        }
+      ]
+    },
+    {
+      "emoji": "🎮",
+      "name": {
+        "en": "Play together",
+        "it": "Giochiamo insieme"
+      },
+      "seenBy": "everyone",
+      "channels": [
+        {
+          "kind": "text",
+          "emoji": "🔎",
+          "name": {
+            "en": "find-players",
+            "it": "cerca-giocatori"
+          },
+          "purpose": {
+            "en": "Find people for the next match.",
+            "it": "Trova persone per la prossima partita."
+          }
+        },
+        {
+          "kind": "lobby",
+          "emoji": "➕",
+          "name": {
+            "en": "Create Room",
+            "it": "Crea stanza"
+          },
+          "purpose": {
+            "en": "Join it and you get your own room.",
+            "it": "Entraci e hai una stanza tua."
+          },
+          "feature": "rooms"
+        }
+      ]
+    },
+    {
+      "emoji": "⭐",
+      "name": {
+        "en": "Regulars",
+        "it": "Abituali"
+      },
+      "seenBy": "members",
+      "channels": [
+        {
+          "kind": "text",
+          "emoji": "⭐",
+          "name": {
+            "en": "regulars-chat",
+            "it": "chat-abituali"
+          },
+          "purpose": {
+            "en": "For the people who are always there.",
+            "it": "Per chi c'è sempre."
+          }
+        },
+        {
+          "kind": "voice",
+          "emoji": "🔊",
+          "name": {
+            "en": "Regulars Voice",
+            "it": "Vocale abituali"
+          },
+          "purpose": {
+            "en": "A quieter voice channel.",
+            "it": "Una vocale più tranquilla."
+          }
+        }
+      ]
+    },
+    {
+      "emoji": "💤",
+      "name": {
+        "en": "AFK",
+        "it": "AFK"
+      },
+      "seenBy": "everyone",
+      "channels": [
+        {
+          "kind": "voice",
+          "emoji": "💤",
+          "name": {
+            "en": "AFK",
+            "it": "AFK"
+          },
+          "purpose": {
+            "en": "People who stop talking are moved here.",
+            "it": "Chi resta in silenzio viene spostato qui."
+          }
+        }
+      ]
+    },
+    {
+      "emoji": "🛡️",
+      "name": {
+        "en": "Admin",
+        "it": "Admin"
+      },
+      "seenBy": "staff",
+      "channels": [
+        {
+          "kind": "text",
+          "emoji": "⚙️",
+          "name": {
+            "en": "setup",
+            "it": "setup"
+          },
+          "purpose": {
+            "en": "Where the bot is configured.",
+            "it": "Dove si configura il bot."
+          }
+        },
+        {
+          "kind": "readonly",
+          "emoji": "📜",
+          "name": {
+            "en": "logs",
+            "it": "log"
+          },
+          "purpose": {
+            "en": "Who was warned or removed, by whom and why.",
+            "it": "Chi è stato ammonito o allontanato, da chi e perché."
+          },
+          "feature": "moderation"
+        }
+      ]
+    }
+  ]
+}
