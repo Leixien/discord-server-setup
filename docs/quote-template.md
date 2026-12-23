@@ -1,19 +1,20 @@
 # Quote template
 
-Fill in the blanks before sending. Leave out the lines that don't apply.
+The prices are the ones on the site: `PRICES` in [`site/src/plan.ts`](../site/src/plan.ts). Fill in the blanks before sending. Leave out the lines that don't apply.
 
 ## English
 
 > **Discord server for ________**
 >
 > Setup: channels, roles, permissions and rules, as in the plan you sent. **____**
-> Bot: moderation, voice rooms, counters, Twitch alerts. **____**
+> Extras: moderation, voice rooms, counters, Twitch alerts. **____**
+> Changes to the server you already have, as in the list. **____**
 > **Total, once: ____**
 >
-> Bot hosting and maintenance, if you want it: **____ per month**. It covers keeping the bot online as much as I can, fixes and small changes. New features are quoted separately.
+> One round of changes within 7 days of delivery is included. After that, if you want it: small changes whenever you need them, **€10 per month**. New features are quoted separately.
 >
-> You keep the server and everything in it. The bot stays mine and you can use it for as long as we agree.
-> Rounds of changes included: ____. Payment: ____.
+> You keep the server and everything in it. The bot has no monthly fee. It stays mine and you can use it for as long as we agree.
+> Payment: ____.
 > I start when you confirm this and the list of changes.
 
 ## Italiano
@@ -21,11 +22,12 @@ Fill in the blanks before sending. Leave out the lines that don't apply.
 > **Server Discord per ________**
 >
 > Preparazione: canali, ruoli, permessi e regole, come nel progetto che mi hai mandato. **____**
-> Bot: moderazione, stanze vocali, contatori, avvisi di Twitch. **____**
+> Extra: moderazione, stanze vocali, contatori, avvisi di Twitch. **____**
+> Modifiche al server che hai già, come da elenco. **____**
 > **Totale, una volta sola: ____**
 >
-> Hosting e manutenzione del bot, se li vuoi: **____ al mese**. Comprende tenere il bot acceso il più possibile, le correzioni e le piccole modifiche. Le funzioni nuove hanno un preventivo a parte.
+> È compreso un giro di modifiche entro 7 giorni dalla consegna. Dopo, se vuoi: piccole modifiche quando ti servono, **10 € al mese**. Le funzioni nuove hanno un preventivo a parte.
 >
-> Il server e tutto quello che contiene sono tuoi. Il bot resta mio e lo usi finché siamo d'accordo.
-> Giri di modifiche compresi: ____. Pagamento: ____.
+> Il server e tutto quello che contiene sono tuoi. Il bot non ha un canone. Resta mio e lo usi finché siamo d'accordo.
+> Pagamento: ____.
 > Inizio quando confermi questo e l'elenco delle modifiche.

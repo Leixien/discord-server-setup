@@ -4,8 +4,13 @@ import {
   BLUEPRINTS,
   FEATURES,
   FEATURE_NAMES,
+  PRICES,
+  euro,
+  existingText,
+  extraText,
   rolesFor,
   toggleFeature,
+  total,
   visibleCategories,
   type Lang,
   type Plan,
@@ -54,33 +59,63 @@ export function Planner({ t, lang, plan, onChange }: Props) {
         <p>{t.plan.text}</p>
       </div>
       <form className="choices" onSubmit={(e) => e.preventDefault()}>
-        <fieldset>
-          <legend>{t.plan.who}</legend>
-          {BLUEPRINTS.map((b) => (
-            <label key={b.id} className="choice">
-              <input type="radio" name="type" value={b.id} checked={plan.type === b.id} onChange={() => onChange({ ...plan, type: b.id })} />
-              <span>{b.label[lang]}</span>
-            </label>
-          ))}
-        </fieldset>
-        <fieldset>
-          <legend>{t.plan.what}</legend>
-          {FEATURES.map((f) => (
-            <label key={f} className="choice">
-              <input type="checkbox" name="with" value={f} checked={plan.features.includes(f)} onChange={() => toggle(f)} />
+        <div className="options">
+          <fieldset>
+            <legend>{t.plan.who}</legend>
+            {BLUEPRINTS.map((b) => (
+              <label key={b.id} className="choice">
+                <input type="radio" name="type" value={b.id} checked={plan.type === b.id} onChange={() => onChange({ ...plan, type: b.id })} />
+                <span>{b.label[lang]}</span>
+                <span className="price">{euro(PRICES.type[b.id], lang)}</span>
+              </label>
+            ))}
+          </fieldset>
+          <fieldset className="extras">
+            <legend>{t.plan.what}</legend>
+            {FEATURES.map((f) => (
+              <label key={f} className="choice">
+                <input type="checkbox" name="with" value={f} checked={plan.features.includes(f)} onChange={() => toggle(f)} />
+                <span>
+                  {FEATURE_NAMES[f][lang]}
+                  <small>{t.plan.features[f]}</small>
+                </span>
+                <span className="price">{extraText(PRICES.feature[f], lang)}</span>
+              </label>
+            ))}
+          </fieldset>
+          <fieldset>
+            <legend>{t.plan.existing}</legend>
+            <label className="choice">
+              <input
+                type="checkbox"
+                name="server"
+                value="existing"
+                checked={!!plan.existing}
+                onChange={() => onChange({ ...plan, existing: !plan.existing })}
+              />
               <span>
-                {FEATURE_NAMES[f][lang]}
-                <small>{t.plan.features[f]}</small>
+                {t.plan.existingYes}
+                <small>{t.plan.existingText}</small>
               </span>
+              <span className="price">{existingText(lang)}</span>
             </label>
-          ))}
-        </fieldset>
-        <a className="button" href="#send">
-          {t.plan.next}
-        </a>
+          </fieldset>
+        </div>
+        <div className="total">
+          <output>
+            {plan.existing ? t.plan.totalFrom : t.plan.total} <strong>{euro(total(plan), lang)}</strong>
+          </output>
+          <a className="button" href="#send">
+            {t.plan.next}
+          </a>
+        </div>
+        <div className="terms">
+          <p>{t.plan.terms}</p>
+          <p>{t.plan.support}</p>
+        </div>
       </form>
       <div className="window planner-window">
-        <Sidebar plan={plan} lang={lang} viewer="staff" selected={open.channel.name.en} onSelect={(c) => setSelected(c.name.en)}>
+        <Sidebar plan={plan} lang={lang} selected={open.channel.name.en} onSelect={(c) => setSelected(c.name.en)}>
           <p className="example">{t.example}</p>
         </Sidebar>
         <div className="pane">

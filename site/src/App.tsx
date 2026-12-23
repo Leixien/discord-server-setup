@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Announcement } from './components/Announcement';
 import { Rooms, Twitch, Views } from './components/Demos';
+import { City, House } from './components/House';
 import { Planner } from './components/Planner';
 import { Send } from './components/Send';
-import { ChannelName, Sidebar } from './components/Server';
 import { Switch } from './components/Switch';
 import { en } from './content/en';
 import { it } from './content/it';
-import { BLUEPRINTS, REPO, readPlan, visibleCategories, writePlan, type Lang, type Plan } from './plan';
+import { BLUEPRINTS, FEATURES, REPO, readPlan, writePlan, type Lang, type Plan } from './plan';
 
 const HALCON = 'https://leixien.github.io/halcon-bot-landingpage/';
 
@@ -28,18 +27,6 @@ export function App() {
     document.title = t.pageTitle;
   }, [lang, t]);
 
-  // Each kind of server has its colour, and the whole page wears it.
-  useEffect(() => {
-    const root = document.documentElement;
-    root.dataset.type = plan.type;
-    // The phone's browser bar follows, once the fade is over.
-    const timer = setTimeout(() => {
-      const tint = getComputedStyle(root).getPropertyValue('--tint');
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tint);
-    }, 500);
-    return () => clearTimeout(timer);
-  }, [plan.type]);
-
   // The address changes only after a choice: a first visit keeps the clean link.
   useEffect(() => {
     if (touched) history.replaceState(null, '', `${writePlan(plan)}&lang=${lang}${location.hash}`);
@@ -54,11 +41,8 @@ export function App() {
     setLang(lang === 'it' ? 'en' : 'it');
   };
 
-  // Without counters the list starts from the channels, and the alert is always there to open.
-  const heroPlan: Plan = { type: plan.type, features: ['moderation', 'rooms', 'twitch'] };
-  const liveNow = visibleCategories(heroPlan, 'staff')
-    .flatMap((c) => c.channels)
-    .find((c) => c.name.en === 'live-now')!;
+  // The first picture shows a full house, whatever is picked further down.
+  const heroPlan: Plan = { type: plan.type, features: [...FEATURES] };
   const other = lang === 'it' ? 'en' : 'it';
 
   return (
@@ -81,30 +65,25 @@ export function App() {
       </header>
       <main id="main">
         <section className="hero" aria-labelledby="hero-title">
-          <h1 id="hero-title">{t.hero.title}</h1>
+          <City />
           <div className="hero-text">
-            <p>{t.hero.text}</p>
-            <a className="button" href="#plan">
-              {t.hero.action}
-            </a>
-          </div>
-          <div className="hero-demo">
+            <h1 id="hero-title">{t.hero.title}</h1>
+            <p className="lead">{t.hero.text}</p>
             <Switch
               label={t.plan.who}
               options={BLUEPRINTS.map((b) => [b.id, t.hero.types[b.id]] as const)}
               value={plan.type}
               onChange={(type) => changePlan({ ...plan, type })}
             />
-            <div className="window" role="img" aria-label={t.hero.picture}>
-              <Sidebar key={plan.type} plan={heroPlan} lang={lang} viewer="members" selected="live-now" />
-              <div className="pane">
-                <p className="pane-title">
-                  <ChannelName channel={liveNow} lang={lang} />
-                </p>
-                <Announcement t={t.twitch} stage="live" />
-              </div>
+            <div className="hero-action">
+              <a className="button" href="#plan">
+                {t.hero.action}
+              </a>
+              <p>{t.hero.price}</p>
             </div>
           </div>
+          <House key={plan.type} plan={heroPlan} lang={lang} sun label={t.hero.picture} className="is-wide" />
+          <House key={`${plan.type}-narrow`} plan={heroPlan} lang={lang} sun narrow label={t.hero.picture} className="is-narrow" />
         </section>
 
         <Planner t={t} lang={lang} plan={plan} onChange={changePlan} />
@@ -115,6 +94,7 @@ export function App() {
 
         <section className="moderation" aria-labelledby="moderation-title">
           <h2 id="moderation-title">{t.moderation.title}</h2>
+          <img src="./img/halcon-640.webp" width="640" height="640" alt="" loading="lazy" />
           <table>
             <thead>
               <tr>

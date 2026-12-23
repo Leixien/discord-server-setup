@@ -56,9 +56,40 @@ export const BLUEPRINTS = [clan, streamer, friends] as unknown as readonly Bluep
 export interface Plan {
   type: ServerType;
   features: Feature[];
+  /** The server is already in use, so it gets changed instead of built. */
+  existing?: boolean;
 }
 
-export const DEFAULT_PLAN: Plan = { type: 'clan', features: [...FEATURES] };
+/** Extras cost money, so none is picked in advance. */
+export const DEFAULT_PLAN: Plan = { type: 'clan', features: [] };
+
+/** In euros. The page, the questions and the request all read them from here. */
+export const PRICES = {
+  type: { clan: 45, streamer: 45, friends: 25 } satisfies Record<ServerType, number>,
+  feature: { moderation: 15, rooms: 10, twitch: 15, counters: 5 } satisfies Record<Feature, number>,
+  /** The least it takes: the rest depends on how much there is to change. */
+  existing: 20,
+  /** Per month, only for those who want it. */
+  support: 10,
+};
+
+const FROM: Text = { en: 'from', it: 'da' };
+
+export function euro(amount: number, lang: Lang): string {
+  return new Intl.NumberFormat(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(amount);
+}
+
+export const extraText = (amount: number, lang: Lang) => `+${euro(amount, lang)}`;
+export const existingText = (lang: Lang) => `${FROM[lang]} ${extraText(PRICES.existing, lang)}`;
+
+export function total(plan: Plan): number {
+  return PRICES.type[plan.type] + plan.features.reduce((sum, f) => sum + PRICES.feature[f], 0) + (plan.existing ? PRICES.existing : 0);
+}
+
+/** An existing server has a starting price: the final one comes with the list of changes. */
+export function totalText(plan: Plan, lang: Lang): string {
+  return `${plan.existing ? `${FROM[lang]} ` : ''}${euro(total(plan), lang)}`;
+}
 
 export const REPO = 'https://github.com/Leixien/discord-server-setup';
 
@@ -99,24 +130,30 @@ export const FEATURE_NAMES: Record<Feature, Text> = {
   counters: { en: 'Member counters', it: 'Contatori dei membri' },
 };
 
-const REQUEST: Record<Lang, Record<'title' | 'type' | 'extras' | 'none' | 'roles' | 'channels' | 'add', string>> = {
+const REQUEST: Record<Lang, Record<'title' | 'type' | 'fresh' | 'existing' | 'extras' | 'none' | 'price' | 'roles' | 'channels' | 'add', string>> = {
   en: {
     title: 'Discord server request',
     type: 'Type',
+    fresh: 'new',
+    existing: 'already exists',
     extras: 'Extras',
     none: 'none',
+    price: 'Price',
     roles: 'Roles',
     channels: 'Channels',
-    add: 'About my server (new or existing, how many people, what to change):',
+    add: 'About my server (how many people, what to change):',
   },
   it: {
     title: 'Richiesta server Discord',
     type: 'Tipo',
+    fresh: 'nuovo',
+    existing: 'già esistente',
     extras: 'Extra',
     none: 'nessuno',
+    price: 'Prezzo',
     roles: 'Ruoli',
     channels: 'Canali',
-    add: 'Il mio server (nuovo o già esistente, quante persone, cosa cambiare):',
+    add: 'Il mio server (quante persone, cosa cambiare):',
   },
 };
 
@@ -135,7 +172,9 @@ export function requestText(plan: Plan, lang: Lang, notes = ''): string {
     w.title,
     '',
     `${w.type}: ${blueprintOf(plan.type).label[lang]}`,
+    `Server: ${plan.existing ? w.existing : w.fresh}`,
     `${w.extras}: ${plan.features.map((f) => FEATURE_NAMES[f][lang]).join(', ') || w.none}`,
+    `${w.price}: ${totalText(plan, lang)}`,
     `${w.roles}: ${rolesFor(plan).map((r) => r.name[lang]).join(', ')}`,
     '',
     `${w.channels}:`,
@@ -156,7 +195,7 @@ export function issueUrl(plan: Plan, lang: Lang, notes = ''): string {
 
 /** The plan lives in the address, so a reload keeps it and the link can be shared. */
 export function writePlan(plan: Plan): string {
-  return `?type=${plan.type}&with=${plan.features.join('.') || 'none'}`;
+  return `?type=${plan.type}&with=${plan.features.join('.') || 'none'}${plan.existing ? '&server=existing' : ''}`;
 }
 
 export function readPlan(search: string): Plan {
@@ -165,5 +204,7 @@ export function readPlan(search: string): Plan {
   const type = BLUEPRINTS.find((b) => b.id === query.get('type'))?.id ?? DEFAULT_PLAN.type;
   // Copied links keep working whichever separator an app turns the dot into.
   const list = (query.get('with') ?? '').split(/[.,]/);
-  return { type, features: FEATURES.filter((f) => list.includes(f)) };
+  const plan: Plan = { type, features: FEATURES.filter((f) => list.includes(f)) };
+  if (query.get('server') === 'existing') plan.existing = true;
+  return plan;
 }

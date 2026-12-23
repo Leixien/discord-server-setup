@@ -25,9 +25,7 @@ export function Announcement({ t, stage }: { t: Content['twitch']; stage: 'live'
   return (
     <div className="message">
       <p className="author">
-        <span className="bot-mark" aria-hidden="true">
-          H
-        </span>
+        <img src="./img/halcon-96.webp" width="40" height="40" alt="" />
         Halcon <span className="app">Bot</span>
       </p>
       <p className="line">

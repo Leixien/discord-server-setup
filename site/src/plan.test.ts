@@ -1,5 +1,20 @@
 import { describe, expect, test } from 'vitest';
-import { BLUEPRINTS, FEATURES, LANGS, channelTitle, issueUrl, readPlan, requestText, rolesFor, visibleCategories, writePlan, type Plan } from './plan';
+import {
+  BLUEPRINTS,
+  DEFAULT_PLAN,
+  FEATURES,
+  LANGS,
+  channelTitle,
+  issueUrl,
+  readPlan,
+  requestText,
+  rolesFor,
+  total,
+  totalText,
+  visibleCategories,
+  writePlan,
+  type Plan,
+} from './plan';
 
 const all: Plan = { type: 'clan', features: [...FEATURES] };
 const none: Plan = { type: 'clan', features: [] };
@@ -49,6 +64,36 @@ describe('what each person sees', () => {
   });
 });
 
+describe('the price', () => {
+  // Intl puts a non-breaking space before the euro sign in Italian.
+  const plain = (text: string) => text.replaceAll('\u00a0', ' ');
+
+  test('is the server plus the extras', () => {
+    expect(BLUEPRINTS.map((b) => [b.id, total({ type: b.id, features: [] }), total({ type: b.id, features: [...FEATURES] })])).toEqual([
+      ['clan', 45, 90],
+      ['streamer', 45, 90],
+      ['friends', 25, 70],
+    ]);
+    expect(total({ type: 'friends', features: ['rooms', 'counters'] })).toBe(40);
+  });
+  test('is a starting price when the server already exists', () => {
+    expect(plain(totalText(all, 'it'))).toBe('90 €');
+    expect(plain(totalText({ ...all, existing: true }, 'it'))).toBe('da 110 €');
+    expect(totalText({ ...all, existing: true }, 'en')).toBe('from €110');
+  });
+  test('starts without paid extras', () => {
+    expect(DEFAULT_PLAN.features).toEqual([]);
+    expect(DEFAULT_PLAN.existing).toBeFalsy();
+  });
+  test('is written in the request', () => {
+    expect(plain(requestText(all, 'it'))).toContain('Server: nuovo\n');
+    expect(plain(requestText(all, 'it'))).toContain('Prezzo: 90 €\n');
+    const existing = requestText({ ...none, existing: true }, 'en');
+    expect(existing).toContain('Server: already exists\n');
+    expect(existing).toContain('Price: from €65\n');
+  });
+});
+
 describe('the request', () => {
   test('names the type, the extras and every channel', () => {
     const text = requestText(all, 'en');
@@ -71,6 +116,8 @@ describe('the request', () => {
     expect(readPlan(writePlan({ type: 'streamer', features: ['twitch', 'rooms'] }))).toEqual({ type: 'streamer', features: ['rooms', 'twitch'] });
     expect(readPlan(writePlan(none))).toEqual(none);
     expect(readPlan('?type=nope&with=hack')).toEqual({ type: 'clan', features: [] });
-    expect(readPlan('')).toEqual(all);
+    const existing: Plan = { ...all, existing: true };
+    expect(readPlan(writePlan(existing))).toEqual(existing);
+    expect(readPlan('')).toEqual(DEFAULT_PLAN);
   });
 });

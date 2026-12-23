@@ -1,20 +1,25 @@
+import { PRICES, euro } from '../plan';
 import type { Content } from './en';
+
+const eur = (amount: number) => euro(amount, 'it');
+const extras = Object.values(PRICES.feature);
 
 export const it: Content = {
   pageTitle: 'Ti preparo il server Discord | Leixien',
   skip: 'Vai al contenuto',
-  nav: { menu: 'Menu', plan: 'Componi', how: 'Come funziona', questions: 'Domande' },
+  nav: { menu: 'Menu', plan: 'Prezzi', how: 'Come funziona', questions: 'Domande' },
   otherLanguage: 'English',
   hero: {
     title: 'Ti preparo il server Discord',
     text: 'Canali, ruoli, un bot e gli avvisi di Twitch. Dimmi per chi è e penso a tutto io.',
     action: 'Componi il server',
+    price: `Da ${eur(PRICES.type.friends)}, una volta sola.`,
     types: { clan: 'Clan', streamer: 'Streamer', friends: 'Amici' },
-    picture: 'Esempio di server finito: l’elenco dei canali e un avviso di Twitch aperto.',
+    picture: 'Un server Discord disegnato come un palazzo di sera: ogni stanza è un canale, con dentro chi lo usa.',
   },
   example: 'Server d’esempio',
   plan: {
-    title: 'Scegli cosa ti serve',
+    title: 'Scegli e vedi il prezzo',
     text: 'Il server d’esempio cambia mentre scegli. Seleziona un canale per vedere a cosa serve.',
     who: 'Per chi è?',
     what: 'Cosa deve fare?',
@@ -32,15 +37,22 @@ export const it: Content = {
       lobby: 'Canale vocale che apre una stanza nuova.',
       counter: 'È solo un numero. Non ci si entra.',
     },
+    existing: 'Hai già un server?',
+    existingYes: 'Sì, va sistemato',
+    existingText: 'Prima ti mando l’elenco delle modifiche e il prezzo finale.',
     roles: 'Ruoli di questo server',
-    next: 'Invia questo progetto',
+    total: 'Totale',
+    totalFrom: 'Totale da',
+    next: 'Invia il progetto',
+    terms: 'Paghi una volta sola. È compreso un giro di modifiche entro 7 giorni dalla consegna.',
+    support: `Dopo, solo se vuoi: piccole modifiche quando ti servono, a ${eur(PRICES.support)} al mese.`,
   },
   views: {
     title: 'Ognuno vede solo la sua parte',
     guest: 'Nuovo arrivato',
-    guestText: 'Legge le regole, chatta e gioca. I canali privati non compaiono: qui vedi il posto vuoto.',
+    guestText: 'Legge le regole, chatta e gioca. Le stanze buie sono i canali privati: nel suo elenco non compaiono.',
     member: 'Membro',
-    memberText: 'Con un solo ruolo compaiono i canali privati, qui a colori.',
+    memberText: 'Con un solo ruolo si accendono anche i canali privati.',
     staff: 'Staff',
     staffText: 'Vede tutto, anche i canali Admin.',
     who: 'Chi guarda il server',
@@ -90,7 +102,7 @@ export const it: Content = {
     title: 'Dal progetto al server finito',
     list: [
       ['Mandami il progetto', 'Copialo da questa pagina e scrivimi su Discord.'],
-      ['Ci accordiamo sul prezzo', 'Ti chiedo quello che manca e ti dico quanto costa. Non parte niente prima del tuo sì.'],
+      ['Confermiamo il prezzo', 'Ti chiedo quello che manca e ti confermo quanto costa. Non parte niente prima del tuo sì.'],
       ['Mi fai entrare', 'Mi inviti e mi dai un ruolo che può gestire il server. Non ti chiedo mai la password.'],
       ['Lo costruisco', 'Se il server è già in uso, prima ti elenco ogni modifica e non tocco le vocali occupate.'],
       ['Passa a te', 'Lo guardiamo insieme. Poi puoi togliermi il ruolo.'],
@@ -107,8 +119,9 @@ export const it: Content = {
   questions: {
     title: 'Domande',
     list: [
-      ['Puoi modificare un server che ho già?', 'Sì. I messaggi restano al loro posto quando sposto o rinomino un canale. Prima di toccare qualcosa ti mando l’elenco delle modifiche.'],
-      ['Quanto costa?', 'Dipende da cosa scegli e se il server esiste già. Il prezzo lo sai prima che inizi il lavoro.'],
+      ['Puoi modificare un server che ho già?', `Sì, da ${eur(PRICES.existing)} in più. I messaggi restano al loro posto quando sposto o rinomino un canale. Prima di toccare qualcosa ti mando l’elenco delle modifiche e il prezzo finale.`],
+      ['Quanto costa?', `${eur(PRICES.type.friends)} per un gruppo di amici, ${eur(PRICES.type.clan)} per un clan o uno streamer. Ogni extra aggiunge da ${eur(Math.min(...extras))} a ${eur(Math.max(...extras))}, e il totale lo vedi mentre scegli. Paghi una volta sola e il bot non ha un canone.`],
+      ['E se poi voglio cambiare qualcosa?', `Un giro di modifiche entro 7 giorni dalla consegna è compreso. Dopo puoi avere piccole modifiche quando ti servono, a ${eur(PRICES.support)} al mese. È facoltativo: il server funziona anche senza.`],
       ['Servono i boost di Discord?', 'No. Tutto quello che vedi qui funziona senza. Alcuni extra di Discord, come il banner del server, richiedono i boost.'],
       ['Il bot legge i nostri messaggi?', 'No. Li conta per fermare il flood, senza leggere il testo.'],
       ['Chi fa le dirette deve collegare Twitch?', 'No. Basta il nome del canale.'],
@@ -119,7 +132,7 @@ export const it: Content = {
     title: 'Mandami il progetto',
     text: 'Scrivi a leixien su Discord e incolla questo. Se non hai ancora un progetto, scrivimi a cosa serve il server.',
     notes: 'Il tuo server',
-    notesHint: 'Nuovo o già esistente, quante persone, cosa non va oggi.',
+    notesHint: 'Quante persone, cosa non va oggi.',
     preview: 'La tua richiesta',
     copy: 'Copia la richiesta',
     copied: 'Richiesta copiata. Incollala in un messaggio a leixien.',

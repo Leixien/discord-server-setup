@@ -1,27 +1,24 @@
 import { useState } from 'react';
 import type { Content } from '../content/en';
 import { Announcement } from './Announcement';
-import { CategoryBlock, KindIcon } from './Server';
+import { House, Peg } from './House';
+import { KindIcon } from './Server';
 import { Switch } from './Switch';
 import { visibleCategories, type Lang, type Plan, type Viewer } from '../plan';
 
-const PEOPLE = [
-  { name: 'Alex', color: '#ffc83d' },
-  { name: 'Bea', color: '#7fdca4' },
-  { name: 'Chris', color: '#8ecbff' },
-];
+const PEOPLE = ['Alex', 'Bea', 'Chris'];
 
 /** One server, three people looking at it. */
 export function Views({ t, lang, plan }: { t: Content['views']; lang: Lang; plan: Plan }) {
   const [viewer, setViewer] = useState<Viewer>('everyone');
-  // Counters look the same to everyone: leaving them out keeps the difference in view.
-  const compared: Plan = { ...plan, features: plan.features.filter((f) => f !== 'counters') };
-  const seen = new Set(visibleCategories(compared, viewer).map((c) => c.name.en));
+  // The picture in words: the rooms with the light on.
+  const open = visibleCategories(plan, viewer).flatMap((c) => c.channels.map((ch) => ch.name[lang]));
+  const picture = `${{ everyone: t.guest, members: t.member, staff: t.staff }[viewer]}: ${open.join(', ')}`;
   const guest = plan.type === 'friends' ? t.guestFriends : t.guestText;
   return (
     <section className="views" aria-labelledby="views-title">
-      <h2 id="views-title">{t.title}</h2>
-      <div className="views-choice">
+      <div className="views-text">
+        <h2 id="views-title">{t.title}</h2>
         <Switch
           label={t.who}
           options={[
@@ -34,20 +31,8 @@ export function Views({ t, lang, plan }: { t: Content['views']; lang: Lang; plan
         />
         <p role="status">{{ everyone: guest, members: t.memberText, staff: t.staffText }[viewer]}</p>
       </div>
-      <div className="window board">
-        {visibleCategories(compared, 'staff').map((c) => {
-          const hidden = !seen.has(c.name.en);
-          return (
-            <CategoryBlock
-              key={c.name.en}
-              category={c}
-              lang={lang}
-              hidden={hidden}
-              className={hidden ? 'is-hidden' : c.seenBy === 'everyone' ? '' : 'is-private'}
-            />
-          );
-        })}
-      </div>
+      <House plan={plan} lang={lang} viewer={viewer} label={picture} className="is-wide" />
+      <House plan={plan} lang={lang} viewer={viewer} label={picture} narrow className="is-narrow" />
     </section>
   );
 }
@@ -72,23 +57,28 @@ export function Rooms({ t }: { t: Content['rooms'] }) {
         <p>{t.size}</p>
       </div>
       <div className="rooms-demo">
-        <div className="window stage">
-          <p className="channel">
+        <div className="stage">
+          <p>
             <KindIcon kind={people > 0 ? 'voice' : 'lobby'} />
-            <span className="channel-name">{people > 0 ? t.room : t.lobby}</span>
+            {people > 0 ? t.room : t.lobby}
             {people > 0 && <span className="seats">{people}/3</span>}
           </p>
           <ul>
-            {PEOPLE.map((p, i) =>
+            {PEOPLE.map((name, i) =>
               i < people ? (
-                <li key={p.name} style={{ background: p.color }}>
-                  <span className="face" aria-hidden="true">
-                    {p.name[0]}
-                  </span>
-                  {p.name}
+                <li key={name}>
+                  <span>{name}</span>
+                  <svg viewBox="-17 -52 34 52" aria-hidden="true">
+                    <Peg n={[0, 3, 4][i]!} headset />
+                  </svg>
                 </li>
               ) : (
-                <li key={`${p.name}-free`} className="is-free" aria-hidden="true" />
+                <li key={`${name}-free`} aria-hidden="true">
+                  <svg viewBox="-17 -52 34 52" className="is-free">
+                    <path d="M-12.500-.7v-15.300a12.500 12.500 0 0 1 25 0v15.300z" />
+                    <circle cy="-37" r="9.500" />
+                  </svg>
+                </li>
               ),
             )}
           </ul>

@@ -1,18 +1,24 @@
+import { PRICES, euro } from '../plan';
+
+const eur = (amount: number) => euro(amount, 'en');
+const extras = Object.values(PRICES.feature);
+
 export const en = {
   pageTitle: 'I build your Discord server | Leixien',
   skip: 'Skip to content',
-  nav: { menu: 'Menu', plan: 'Plan a server', how: 'How it works', questions: 'Questions' },
+  nav: { menu: 'Menu', plan: 'Prices', how: 'How it works', questions: 'Questions' },
   otherLanguage: 'Italiano',
   hero: {
     title: 'I build your Discord server',
     text: 'Channels, roles, a bot and Twitch alerts. Tell me who it is for and I set it all up.',
     action: 'Plan your server',
+    price: `From ${eur(PRICES.type.friends)}, paid once.`,
     types: { clan: 'Clan', streamer: 'Streamer', friends: 'Friends' },
-    picture: 'Example of a finished server: the channel list and an open Twitch alert.',
+    picture: 'A Discord server drawn as a house in the evening: every room is a channel, with the people who use it.',
   },
   example: 'Example server',
   plan: {
-    title: 'Pick what you need',
+    title: 'Choose and see the price',
     text: 'The example server changes as you choose. Select a channel to see what it is for.',
     who: 'Who is it for?',
     what: 'What should it do?',
@@ -30,15 +36,22 @@ export const en = {
       lobby: 'Voice channel that opens a new room.',
       counter: 'Just a number. Nobody can join it.',
     },
+    existing: 'Do you already have a server?',
+    existingYes: 'Yes, it needs changes',
+    existingText: 'I send you the list of changes and the final price first.',
     roles: 'Roles in this server',
+    total: 'Total',
+    totalFrom: 'Total from',
     next: 'Send this plan',
+    terms: 'You pay once. One round of changes within 7 days of delivery is included.',
+    support: `After that, only if you want it: small changes whenever you need them, ${eur(PRICES.support)} a month.`,
   },
   views: {
     title: 'People see only their part',
     guest: 'Newcomer',
-    guestText: 'They can read the rules, chat and play. The private channels don’t show up: here you see the empty space.',
+    guestText: 'They can read the rules, chat and play. The dark rooms are the private channels: they are not in their list.',
     member: 'Member',
-    memberText: 'With one role, the private channels appear, shown here in colour.',
+    memberText: 'With one role, the private channels light up too.',
     staff: 'Staff',
     staffText: 'They see everything, including the Admin channels.',
     who: 'Who is looking at the server',
@@ -88,7 +101,7 @@ export const en = {
     title: 'From plan to finished server',
     list: [
       ['Send me the plan', 'Copy it from this page and message me on Discord.'],
-      ['Agree on a price', 'I ask what is missing and tell you what it costs. Nothing starts before you say yes.'],
+      ['Confirm the price', 'I ask what is missing and confirm what it costs. Nothing starts before you say yes.'],
       ['Let me in', 'You invite me and give me a role that can manage the server. I never ask for your password.'],
       ['I build it', 'If people already use the server, I list every change first and leave busy voice channels alone.'],
       ['Take it over', 'We go through it together. Then you can remove my role.'],
@@ -105,8 +118,9 @@ export const en = {
   questions: {
     title: 'Questions',
     list: [
-      ['Can you change a server I already have?', 'Yes. Messages stay where they are when I move or rename a channel. I send you the list of changes before I touch anything.'],
-      ['How much does it cost?', 'It depends on what you pick and on whether the server already exists. You get a price before any work starts.'],
+      ['Can you change a server I already have?', `Yes, from ${eur(PRICES.existing)} more. Messages stay where they are when I move or rename a channel. Before I touch anything I send you the list of changes and the final price.`],
+      ['How much does it cost?', `${eur(PRICES.type.friends)} for a group of friends, ${eur(PRICES.type.clan)} for a clan or a streamer. Each extra adds ${eur(Math.min(...extras))} to ${eur(Math.max(...extras))}, and you see the total as you choose. You pay once, and the bot has no monthly fee.`],
+      ['What if I want to change something later?', `One round of changes within 7 days of delivery is included. After that you can have small changes whenever you need them for ${eur(PRICES.support)} a month. It is optional: the server works without it.`],
       ['Do I need Discord boosts?', 'No. Everything on this page works without them. Some Discord extras, such as a server banner, do need boosts.'],
       ['Does the bot read our messages?', 'No. It counts messages to stop floods and doesn’t read the text.'],
       ['Do streamers have to connect Twitch?', 'No. The name of the channel is enough.'],
@@ -117,7 +131,7 @@ export const en = {
     title: 'Send me the plan',
     text: 'Message leixien on Discord and paste this. If you don’t have a plan yet, just write what the server is for.',
     notes: 'About your server',
-    notesHint: 'New or existing, how many people, what bothers you today.',
+    notesHint: 'How many people, what bothers you today.',
     preview: 'Your request',
     copy: 'Copy the request',
     copied: 'Request copied. Paste it in a message to leixien.',
