@@ -1,16 +1,60 @@
 import { useState } from 'react';
 import type { Content } from '../content/en';
 import { Announcement } from './Announcement';
-import { KindIcon } from './Server';
+import { CategoryBlock, KindIcon } from './Server';
+import { Switch } from './Switch';
+import { visibleCategories, type Lang, type Plan, type Viewer } from '../plan';
 
 const PEOPLE = [
-  { name: 'Alex', color: '#e8b53a' },
-  { name: 'Bea', color: '#7fc7a1' },
-  { name: 'Chris', color: '#8bb8e0' },
+  { name: 'Alex', color: '#ffc83d' },
+  { name: 'Bea', color: '#7fdca4' },
+  { name: 'Chris', color: '#8ecbff' },
 ];
 
+/** One server, three people looking at it. */
+export function Views({ t, lang, plan }: { t: Content['views']; lang: Lang; plan: Plan }) {
+  const [viewer, setViewer] = useState<Viewer>('everyone');
+  // Counters look the same to everyone: leaving them out keeps the difference in view.
+  const compared: Plan = { ...plan, features: plan.features.filter((f) => f !== 'counters') };
+  const seen = new Set(visibleCategories(compared, viewer).map((c) => c.name.en));
+  const guest = plan.type === 'friends' ? t.guestFriends : t.guestText;
+  return (
+    <section className="views" aria-labelledby="views-title">
+      <h2 id="views-title">{t.title}</h2>
+      <div className="views-choice">
+        <Switch
+          label={t.who}
+          options={[
+            ['everyone', t.guest],
+            ['members', t.member],
+            ['staff', t.staff],
+          ]}
+          value={viewer}
+          onChange={setViewer}
+        />
+        <p role="status">{{ everyone: guest, members: t.memberText, staff: t.staffText }[viewer]}</p>
+      </div>
+      <div className="window board">
+        {visibleCategories(compared, 'staff').map((c) => {
+          const hidden = !seen.has(c.name.en);
+          return (
+            <CategoryBlock
+              key={c.name.en}
+              category={c}
+              lang={lang}
+              hidden={hidden}
+              className={hidden ? 'is-hidden' : c.seenBy === 'everyone' ? '' : 'is-private'}
+            />
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 export function Rooms({ t }: { t: Content['rooms'] }) {
-  const [people, setPeople] = useState(0);
+  // One person inside, so the first look already shows a room.
+  const [people, setPeople] = useState(1);
   const [gone, setGone] = useState(false);
   const join = () => {
     setGone(false);
@@ -28,36 +72,26 @@ export function Rooms({ t }: { t: Content['rooms'] }) {
         <p>{t.size}</p>
       </div>
       <div className="rooms-demo">
-        <div className="window room-list">
+        <div className="window stage">
           <p className="channel">
-            <KindIcon kind="lobby" />
-            <span className="emoji" aria-hidden="true">
-              ➕
-            </span>
-            <span className="bar" aria-hidden="true">
-              ┃
-            </span>
-            <span className="channel-name">{t.lobby}</span>
+            <KindIcon kind={people > 0 ? 'voice' : 'lobby'} />
+            <span className="channel-name">{people > 0 ? t.room : t.lobby}</span>
+            {people > 0 && <span className="seats">{people}/3</span>}
           </p>
-          {people > 0 && (
-            <div className="open-room">
-              <p className="channel">
-                <KindIcon kind="voice" />
-                <span className="channel-name">{t.room}</span>
-                <span className="seats">{people}/3</span>
-              </p>
-              <ul>
-                {PEOPLE.slice(0, people).map((p) => (
-                  <li key={p.name}>
-                    <span className="face" style={{ background: p.color }} aria-hidden="true">
-                      {p.name[0]}
-                    </span>
-                    {p.name}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          <ul>
+            {PEOPLE.map((p, i) =>
+              i < people ? (
+                <li key={p.name} style={{ background: p.color }}>
+                  <span className="face" aria-hidden="true">
+                    {p.name[0]}
+                  </span>
+                  {p.name}
+                </li>
+              ) : (
+                <li key={`${p.name}-free`} className="is-free" aria-hidden="true" />
+              ),
+            )}
+          </ul>
         </div>
         <div className="demo-controls">
           <button type="button" className="button" onClick={join} disabled={people === PEOPLE.length}>
@@ -83,13 +117,15 @@ export function Twitch({ t }: { t: Content['twitch'] }) {
         <p>{t.alerts}</p>
       </div>
       <div className="twitch-demo">
-        <div className="switch" role="group" aria-label={t.stageLabel}>
-          {(['live', 'ended'] as const).map((s) => (
-            <button key={s} type="button" aria-pressed={stage === s} onClick={() => setStage(s)}>
-              {t.stages[s]}
-            </button>
-          ))}
-        </div>
+        <Switch
+          label={t.stageLabel}
+          options={[
+            ['live', t.stages.live],
+            ['ended', t.stages.ended],
+          ]}
+          value={stage}
+          onChange={setStage}
+        />
         <div className="window twitch-window" aria-live="polite">
           <Announcement t={t} stage={stage} />
         </div>

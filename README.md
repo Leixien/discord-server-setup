@@ -43,6 +43,6 @@ To add a type of server, copy a file in `blueprints/`, follow [the format](bluep
 
 ## Credits
 
-The page was designed with [Taste Skill](https://github.com/Leonxlnx/taste-skill) (MIT). The typeface is [Figtree](https://github.com/erikdkennedy/figtree), under the [SIL Open Font License](site/public/fonts/OFL.txt).
+The page was designed with [Taste Skill](https://github.com/Leonxlnx/taste-skill) (MIT). The typeface is [Archivo](https://github.com/Omnibus-Type/Archivo), under the [SIL Open Font License](site/public/fonts/OFL.txt).
 
 Not affiliated with Discord or Twitch.

@@ -7,7 +7,8 @@ export const en = {
     title: 'I build your Discord server',
     text: 'Channels, roles, a bot and Twitch alerts. Tell me who it is for and I set it all up.',
     action: 'Plan your server',
-    picture: 'Example of a finished server: the channel list on the left, a Twitch alert open on the right.',
+    types: { clan: 'Clan', streamer: 'Streamer', friends: 'Friends' },
+    picture: 'Example of a finished server: the channel list and an open Twitch alert.',
   },
   example: 'Example server',
   plan: {
@@ -34,10 +35,13 @@ export const en = {
   },
   views: {
     title: 'People see only their part',
-    guest: 'Someone who just joined',
-    guestText: 'They can read the rules, chat and play. The private channels don’t show up at all.',
-    member: 'A member',
-    memberText: 'With one role, the private channels appear. Staff also get Admin.',
+    guest: 'Newcomer',
+    guestText: 'They can read the rules, chat and play. The private channels don’t show up: here you see the empty space.',
+    member: 'Member',
+    memberText: 'With one role, the private channels appear, shown here in colour.',
+    staff: 'Staff',
+    staffText: 'They see everything, including the Admin channels.',
+    who: 'Who is looking at the server',
     guestFriends: 'They find the rules and little else, until you give them the role.',
   },
   rooms: {

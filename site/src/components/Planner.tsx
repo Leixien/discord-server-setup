@@ -75,6 +75,9 @@ export function Planner({ t, lang, plan, onChange }: Props) {
             </label>
           ))}
         </fieldset>
+        <a className="button" href="#send">
+          {t.plan.next}
+        </a>
       </form>
       <div className="window planner-window">
         <Sidebar plan={plan} lang={lang} viewer="staff" selected={open.channel.name.en} onSelect={(c) => setSelected(c.name.en)}>
@@ -106,11 +109,6 @@ export function Planner({ t, lang, plan, onChange }: Props) {
           </div>
         </div>
       </div>
-      <p className="planner-next">
-        <a className="button" href="#send">
-          {t.plan.next}
-        </a>
-      </p>
     </section>
   );
 }

@@ -1,15 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Announcement } from './components/Announcement';
-import { Rooms, Twitch } from './components/Demos';
+import { Rooms, Twitch, Views } from './components/Demos';
 import { Planner } from './components/Planner';
 import { Send } from './components/Send';
 import { ChannelName, Sidebar } from './components/Server';
+import { Switch } from './components/Switch';
 import { en } from './content/en';
 import { it } from './content/it';
-import { DEFAULT_PLAN, REPO, readPlan, visibleCategories, writePlan, type Lang, type Plan } from './plan';
+import { BLUEPRINTS, REPO, readPlan, visibleCategories, writePlan, type Lang, type Plan } from './plan';
 
-// Without counters the whole list fits in the opening picture.
-const HERO_PLAN: Plan = { ...DEFAULT_PLAN, features: DEFAULT_PLAN.features.filter((f) => f !== 'counters') };
 const HALCON = 'https://leixien.github.io/halcon-bot-landingpage/';
 
 function firstLanguage(): Lang {
@@ -29,6 +28,18 @@ export function App() {
     document.title = t.pageTitle;
   }, [lang, t]);
 
+  // Each kind of server has its colour, and the whole page wears it.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.type = plan.type;
+    // The phone's browser bar follows, once the fade is over.
+    const timer = setTimeout(() => {
+      const tint = getComputedStyle(root).getPropertyValue('--tint');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tint);
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [plan.type]);
+
   // The address changes only after a choice: a first visit keeps the clean link.
   useEffect(() => {
     if (touched) history.replaceState(null, '', `${writePlan(plan)}&lang=${lang}${location.hash}`);
@@ -43,11 +54,11 @@ export function App() {
     setLang(lang === 'it' ? 'en' : 'it');
   };
 
-  const liveNow = visibleCategories(DEFAULT_PLAN, 'staff')
+  // Without counters the list starts from the channels, and the alert is always there to open.
+  const heroPlan: Plan = { type: plan.type, features: ['moderation', 'rooms', 'twitch'] };
+  const liveNow = visibleCategories(heroPlan, 'staff')
     .flatMap((c) => c.channels)
     .find((c) => c.name.en === 'live-now')!;
-  // Counters look the same to everyone: leaving them out keeps the difference in view.
-  const compared: Plan = { ...plan, features: plan.features.filter((f) => f !== 'counters') };
   const other = lang === 'it' ? 'en' : 'it';
 
   return (
@@ -70,21 +81,26 @@ export function App() {
       </header>
       <main id="main">
         <section className="hero" aria-labelledby="hero-title">
+          <h1 id="hero-title">{t.hero.title}</h1>
           <div className="hero-text">
-            <h1 id="hero-title">{t.hero.title}</h1>
             <p>{t.hero.text}</p>
             <a className="button" href="#plan">
               {t.hero.action}
             </a>
           </div>
-          <div className="hero-picture" role="img" aria-label={t.hero.picture}>
-            <div className="window" aria-hidden="true">
-              <Sidebar plan={HERO_PLAN} lang={lang} viewer="members" selected="live-now" />
+          <div className="hero-demo">
+            <Switch
+              label={t.plan.who}
+              options={BLUEPRINTS.map((b) => [b.id, t.hero.types[b.id]] as const)}
+              value={plan.type}
+              onChange={(type) => changePlan({ ...plan, type })}
+            />
+            <div className="window" role="img" aria-label={t.hero.picture}>
+              <Sidebar key={plan.type} plan={heroPlan} lang={lang} viewer="members" selected="live-now" />
               <div className="pane">
                 <p className="pane-title">
                   <ChannelName channel={liveNow} lang={lang} />
                 </p>
-                <Announcement t={{ ...t.twitch, streamTitle: t.twitch.earlierTitle }} stage="ended" />
                 <Announcement t={t.twitch} stage="live" />
               </div>
             </div>
@@ -93,28 +109,7 @@ export function App() {
 
         <Planner t={t} lang={lang} plan={plan} onChange={changePlan} />
 
-        <section className="views" aria-labelledby="views-title">
-          <h2 id="views-title">{t.views.title}</h2>
-          <figure className="view-guest">
-            <figcaption>
-              <strong>{t.views.guest}</strong>
-              {plan.type === 'friends' ? t.views.guestFriends : t.views.guestText}
-            </figcaption>
-            <div className="window">
-              <Sidebar plan={compared} lang={lang} viewer="everyone" />
-            </div>
-          </figure>
-          <figure className="view-member">
-            <figcaption>
-              <strong>{t.views.member}</strong>
-              {t.views.memberText}
-            </figcaption>
-            <div className="window">
-              <Sidebar plan={compared} lang={lang} viewer="members" markPrivate />
-            </div>
-          </figure>
-        </section>
-
+        <Views t={t.views} lang={lang} plan={plan} />
         <Rooms t={t.rooms} />
         <Twitch t={t.twitch} />
 
@@ -131,7 +126,9 @@ export function App() {
               {t.moderation.rows.map(([when, then]) => (
                 <tr key={when}>
                   <td>{when}</td>
-                  <td>{then}</td>
+                  <td>
+                    <mark>{then}</mark>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -153,11 +150,11 @@ export function App() {
 
         <section className="after" aria-labelledby="after-title">
           <h2 id="after-title">{t.after.title}</h2>
-          <div>
+          <div className="stays">
             <h3>{t.after.stays}</h3>
             <p>{t.after.staysText}</p>
           </div>
-          <div>
+          <div className="runs">
             <h3>{t.after.runs}</h3>
             <p>{t.after.runsText}</p>
             <p>

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { blueprintOf, visibleCategories, type Channel, type ChannelKind, type Lang, type Plan, type Viewer } from '../plan';
+import { blueprintOf, visibleCategories, type Category, type Channel, type ChannelKind, type Lang, type Plan, type Viewer } from '../plan';
 
 export function KindIcon({ kind }: { kind: ChannelKind }) {
   const common = { viewBox: '0 0 20 20', className: 'kind', 'aria-hidden': true } as const;
@@ -38,52 +38,63 @@ export function ChannelName({ channel, lang }: { channel: Channel; lang: Lang })
   );
 }
 
-interface SidebarProps {
-  plan: Plan;
+interface CategoryProps {
+  category: Category;
   lang: Lang;
-  viewer: Viewer;
   /** English channel name: stable across languages. */
   selected?: string;
   onSelect?: (channel: Channel) => void;
-  /** Highlight the categories a guest does not see. */
-  markPrivate?: boolean;
+  className?: string;
+  /** Keeps its place on the board, empty. */
+  hidden?: boolean;
+}
+
+export function CategoryBlock({ category, lang, selected, onSelect, className = '', hidden }: CategoryProps) {
+  return (
+    <div className={`category ${className}`} aria-hidden={hidden}>
+      <p className="category-name">
+        <span aria-hidden="true">{category.emoji}</span> {category.name[lang]}
+      </p>
+      <ul>
+        {category.channels.map((channel) => {
+          const inner = (
+            <>
+              <KindIcon kind={channel.kind} />
+              <ChannelName channel={channel} lang={lang} />
+            </>
+          );
+          const current = selected === channel.name.en;
+          return (
+            <li key={channel.name.en}>
+              {onSelect ? (
+                <button type="button" className="channel" aria-pressed={current} onClick={() => onSelect(channel)}>
+                  {inner}
+                </button>
+              ) : (
+                <span className={current ? 'channel is-current' : 'channel'}>{inner}</span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+interface SidebarProps extends Pick<CategoryProps, 'lang' | 'selected' | 'onSelect'> {
+  plan: Plan;
+  viewer: Viewer;
   children?: ReactNode;
 }
 
 /** The channel list of a Discord server, drawn from a blueprint. */
-export function Sidebar({ plan, lang, viewer, selected, onSelect, markPrivate, children }: SidebarProps) {
+export function Sidebar({ plan, viewer, children, ...rest }: SidebarProps) {
   return (
     <div className="sidebar">
       <p className="server-name">{blueprintOf(plan.type).server}</p>
       {children}
       {visibleCategories(plan, viewer).map((category) => (
-        <div className={markPrivate && category.seenBy !== 'everyone' ? 'category is-private' : 'category'} key={category.name.en}>
-          <p className="category-name">
-            <span aria-hidden="true">{category.emoji}</span> {category.name[lang]}
-          </p>
-          <ul>
-            {category.channels.map((channel) => {
-              const inner = (
-                <>
-                  <KindIcon kind={channel.kind} />
-                  <ChannelName channel={channel} lang={lang} />
-                </>
-              );
-              const current = selected === channel.name.en;
-              return (
-                <li key={channel.name.en}>
-                  {onSelect ? (
-                    <button type="button" className="channel" aria-pressed={current} onClick={() => onSelect(channel)}>
-                      {inner}
-                    </button>
-                  ) : (
-                    <span className={current ? 'channel is-current' : 'channel'}>{inner}</span>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+        <CategoryBlock key={category.name.en} category={category} {...rest} />
       ))}
     </div>
   );

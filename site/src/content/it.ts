@@ -9,7 +9,8 @@ export const it: Content = {
     title: 'Ti preparo il server Discord',
     text: 'Canali, ruoli, un bot e gli avvisi di Twitch. Dimmi per chi è e penso a tutto io.',
     action: 'Componi il server',
-    picture: 'Esempio di server finito: a sinistra l’elenco dei canali, a destra un avviso di Twitch.',
+    types: { clan: 'Clan', streamer: 'Streamer', friends: 'Amici' },
+    picture: 'Esempio di server finito: l’elenco dei canali e un avviso di Twitch aperto.',
   },
   example: 'Server d’esempio',
   plan: {
@@ -36,10 +37,13 @@ export const it: Content = {
   },
   views: {
     title: 'Ognuno vede solo la sua parte',
-    guest: 'Chi è appena entrato',
-    guestText: 'Legge le regole, chatta e gioca. I canali privati non compaiono proprio.',
-    member: 'Un membro',
-    memberText: 'Con un solo ruolo compaiono i canali privati. Lo staff vede anche Admin.',
+    guest: 'Nuovo arrivato',
+    guestText: 'Legge le regole, chatta e gioca. I canali privati non compaiono: qui vedi il posto vuoto.',
+    member: 'Membro',
+    memberText: 'Con un solo ruolo compaiono i canali privati, qui a colori.',
+    staff: 'Staff',
+    staffText: 'Vede tutto, anche i canali Admin.',
+    who: 'Chi guarda il server',
     guestFriends: 'Trova le regole e poco altro, finché non gli dai il ruolo.',
   },
   rooms: {

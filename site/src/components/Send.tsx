@@ -46,7 +46,7 @@ export function Send({ t, lang, plan }: { t: Content['send']; lang: Lang; plan: 
           <a href={issueUrl(plan, lang, notes)}>{t.github}</a>. {t.githubNote}
         </p>
       </div>
-      <figure className="request">
+      <figure className="window request">
         <figcaption>{t.preview}</figcaption>
         <pre tabIndex={0}>{unbroken(text)}</pre>
       </figure>
